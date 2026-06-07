@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: netology_postgres_hibernate
+    environment:
+      POSTGRES_DB: netology_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_hibernate:/var/lib/postgresql/data
+
+volumes:
+  postgres_data_hibernate:
