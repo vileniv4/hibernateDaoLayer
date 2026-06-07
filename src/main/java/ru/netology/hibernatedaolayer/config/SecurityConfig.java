@@ -2,6 +2,7 @@ package ru.netology.hibernatedaolayer.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -13,55 +14,56 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 public class SecurityConfig {
 
-    /**
-     * Настраиваем правила доступа к endpoint'ам.
-     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // Отключаем CSRF для удобства тестирования через curl/Postman
                 .csrf(csrf -> csrf.disable())
-                // Настраиваем правила авторизации
                 .authorizeHttpRequests(auth -> auth
-                        // Endpoint /persons/by-full-name доступен всем (без авторизации)
                         .requestMatchers("/persons/by-full-name").permitAll()
-                        // Все остальные endpoint'ы требуют авторизации
                         .anyRequest().authenticated()
                 )
-                // Включаем стандартную форму логина Spring Security
-                .formLogin(form -> form.permitAll());
+                .formLogin(form -> form.permitAll())
+                .httpBasic(httpBasic -> {});
 
         return http.build();
     }
 
-    /**
-     * Регистрируем пользователей в памяти приложения.
-     * В реальном проекте данные брались бы из БД через UserDetailsService.
-     */
     @Bean
-    public InMemoryUserDetailsManager userDetailsService(
-            PasswordEncoder passwordEncoder) {
-
-        UserDetails user = User.builder()
-                .username("user")
-                .password(passwordEncoder.encode("password"))
-                .roles("USER")
+    public InMemoryUserDetailsManager userDetailsService(PasswordEncoder passwordEncoder) {
+        // Пользователь только с ролью READ
+        UserDetails reader = User.builder()
+                .username("reader")
+                .password(passwordEncoder.encode("reader"))
+                .roles("READ")
                 .build();
 
+        // Пользователь только с ролью WRITE
+        UserDetails writer = User.builder()
+                .username("writer")
+                .password(passwordEncoder.encode("writer"))
+                .roles("WRITE")
+                .build();
+
+        // Пользователь только с ролью DELETE
+        UserDetails deleter = User.builder()
+                .username("deleter")
+                .password(passwordEncoder.encode("deleter"))
+                .roles("DELETE")
+                .build();
+
+        // Админ со всеми ролями
         UserDetails admin = User.builder()
                 .username("admin")
                 .password(passwordEncoder.encode("admin"))
-                .roles("USER", "ADMIN")
+                .roles("READ", "WRITE", "DELETE")
                 .build();
 
-        return new InMemoryUserDetailsManager(user, admin);
+        return new InMemoryUserDetailsManager(reader, writer, deleter, admin);
     }
 
-    /**
-     * Кодировщик паролей
-     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
