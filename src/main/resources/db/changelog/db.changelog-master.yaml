@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: ekaterina
+      changes:
+        - createTable:
+            tableName: persons
+            columns:
+              - column:
+                  name: age
+                  type: int
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: surname
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: city_of_living
+                  type: varchar(255)
+              - column:
+                  name: phone_number
+                  type: varchar(255)
+        - createIndex:
+            indexName: idx_city_of_living
+            tableName: persons
+            columns:
+              - column:
+                  name: city_of_living
+
+  - changeSet:
+      id: 2
+      author: ekaterina
+      changes:
+        - insert:
+            tableName: persons
+            columns:
+              - column: { name: name, value: Ivan }
+              - column: { name: surname, value: Ivanov }
+              - column: { name: age, valueNumeric: 25 }
+              - column: { name: phone_number, value: "+79001112233" }
+              - column: { name: city_of_living, value: Moscow }
+        - insert:
+            tableName: persons
+            columns:
+              - column: { name: name, value: Petr }
+              - column: { name: surname, value: Petrov }
+              - column: { name: age, valueNumeric: 30 }
+              - column: { name: phone_number, value: "+79004445566" }
+              - column: { name: city_of_living, value: Moscow }
+        - insert:
+            tableName: persons
+            columns:
+              - column: { name: name, value: Alex }
+              - column: { name: surname, value: Smirnov }
+              - column: { name: age, valueNumeric: 28 }
+              - column: { name: phone_number, value: "+79007778899" }
+              - column: { name: city_of_living, value: Saint-Petersburg }
