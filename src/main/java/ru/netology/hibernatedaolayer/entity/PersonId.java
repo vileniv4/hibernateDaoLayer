@@ -1,17 +1,19 @@
 package ru.netology.hibernatedaolayer.entity;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.Objects;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@jakarta.persistence.Embeddable // Помечаем как встраиваемый (слайд 24)
-public class PersonId implements Serializable { // Обязательное требование слайда 26!
+@jakarta.persistence.Embeddable
+public class PersonId implements Serializable {
 
     private String name;
     private String surname;

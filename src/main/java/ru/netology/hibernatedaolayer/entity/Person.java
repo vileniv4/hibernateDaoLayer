@@ -1,22 +1,23 @@
 package ru.netology.hibernatedaolayer.entity;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import jakarta.persistence.*;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
 @Table(name = "persons", indexes = {
-        // Создаем индекс на колонку city_of_living
         @Index(name = "idx_city_of_living", columnList = "city_of_living")
 })
 public class Person {
 
-    @EmbeddedId // Встраиваем составной ключ
+    @EmbeddedId
     private PersonId id;
 
     @Column(name = "phone_number")
